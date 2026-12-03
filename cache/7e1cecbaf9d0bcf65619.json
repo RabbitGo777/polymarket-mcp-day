@@ -1,0 +1,22 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "run_sql",
+  "arguments": {
+   "sql": "with first as (\n  select coin, interval_min, condition_id, any_value(market_start_ts) as s, any_value(winning_outcome) as won,\n         arg_min(mid_close, ts) as p_first\n  from polymarket where ts >= '2026-12-02 00:00:00' and ts < '2026-12-03 00:00:00' and ts >= market_start_ts and ts < market_end_ts and outcome = 'Up' group by all),\npx as (select lower(base) as coin, ts, mid_close from cex\n       where exchange = 'binance' and instrument_class = 'perp'\n         and ts >= timestamp '2026-12-02 00:00:00' - interval 2 minute and ts < '2026-12-03 00:00:00'),\nlean as (\n  select f.interval_min, f.won, f.p_first,\n         (select mid_close from px where px.coin = f.coin and px.ts = f.s - interval 10 second) as at_start,\n         (select avg(mid_close) from px where px.coin = f.coin\n            and px.ts >= f.s - interval 60 second and px.ts < f.s) as last_minute\n  from first f where f.s >= timestamp '2026-12-02 00:00:00')\nselect interval_min, count(*) as markets,\n       avg(((p_first > 0.5) = (at_start > last_minute))::int) as lean_follows_last_minute,\n       avg(((p_first > 0.5) = (won = 'Up'))::int) as first_leader_wins,\n       avg(((at_start > last_minute) = (won = 'Up'))::int) as last_minute_alone_wins\nfrom lean where p_first <> 0.5 group by all order by 1",
+   "max_rows": 1000
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"columns\":[\"interval_min\",\"markets\",\"lean_follows_last_minute\",\"first_leader_wins\",\"last_minute_alone_wins\"],\"rows\":[[5,2000,0.7388694347173587,0.63,0.5967983991995998],[15,661,0.7287878787878788,0.56732223903177,0.4984848484848485]],\"row_count\":2,\"truncated\":false,\"elapsed_ms\":879,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"columns\":[\"interval_min\",\"markets\",\"lean_follows_last_minute\",\"first_leader_wins\",\"last_minute_alone_wins\"],\"rows\":[[5,2000,0.7388694347173587,0.63,0.5967983991995998],[15,661,0.7287878787878788,0.56732223903177,0.4984848484848485]],\"row_count\":2,\"truncated\":false,\"elapsed_ms\":879,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

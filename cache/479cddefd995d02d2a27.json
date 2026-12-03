@@ -1,0 +1,22 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "run_sql",
+  "arguments": {
+   "sql": "select ts, coin, mid_close from polymarket where ts >= '2026-12-02 00:00:00'",
+   "max_rows": 5
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"columns\":[\"ts\",\"coin\",\"mid_close\"],\"rows\":[[\"2026-12-02 00:00:00\",\"bnb\",0.56],[\"2026-12-02 00:00:00\",\"bnb\",0.44],[\"2026-12-02 00:00:00\",\"bnb\",null],[\"2026-12-02 00:00:00\",\"bnb\",null],[\"2026-12-02 00:00:10\",\"bnb\",0.595]],\"row_count\":5,\"truncated\":true,\"elapsed_ms\":208,\"hint\":\"the result was cut: aggregate in SQL, narrow the ts range or select fewer columns\",\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"columns\":[\"ts\",\"coin\",\"mid_close\"],\"rows\":[[\"2026-12-02 00:00:00\",\"bnb\",0.56],[\"2026-12-02 00:00:00\",\"bnb\",0.44],[\"2026-12-02 00:00:00\",\"bnb\",null],[\"2026-12-02 00:00:00\",\"bnb\",null],[\"2026-12-02 00:00:10\",\"bnb\",0.595]],\"row_count\":5,\"truncated\":true,\"elapsed_ms\":208,\"hint\":\"the result was cut: aggregate in SQL, narrow the ts range or select fewer columns\",\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

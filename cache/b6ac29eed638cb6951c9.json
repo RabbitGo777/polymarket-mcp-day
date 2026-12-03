@@ -1,0 +1,27 @@
+{
+ "method": "initialize",
+ "params": {},
+ "result": {
+  "capabilities": {
+   "prompts": {
+    "listChanged": false
+   },
+   "resources": {
+    "listChanged": false,
+    "subscribe": false
+   },
+   "tools": {
+    "listChanged": false
+   }
+  },
+  "instructions": "keydata.shop data: Polymarket crypto up/down markets (5 and 15 minutes) next to the order books and trades\nof Binance, Bybit, OKX and Coinbase and the Chainlink oracle that settles the markets, all stamped on one\nreceive clock. This server is free: 10-second bars rolled up from the shop's 1-second aggregates, over a\nrecent window of days that moves forward daily (list_tables gives the period), read-only, DuckDB SQL.\n\nTables (list_tables gives the live list, describe_table the columns):\n- cex: every exchange and coin. Key (ts, exchange, base, instrument_class). Spot and perp are separate\n  rows (Coinbase: spot only); base is upper case ('BTC'). Per-venue views: binance_btc, okx_eth, ...\n- polymarket: every market, one row per bar per outcome token (outcome 'Up' / 'Down') while quoted.\n  coin is lower case, interval_min is 5 or 15, prices are probabilities 0..1. Per-market views:\n  polymarket_btc_5m, ...\n- chainlink: the settlement oracle; ts is the oracle round, about 1.7 s before it arrived.\n\nReading the bars: ts is the start of the bar, UTC, [ts, ts + 10 s). Quote and book columns are the state\nat the end of the bar; trade columns are summed, or first/last within it; a null trade price means no\ntrade. Sizes are in the quote currency. winning_outcome is the settled result: a label, never a feature.\n\nHow to work: start with exchange_bars, compare_venues, polymarket_markets and expiry_calibration; use\nrun_sql for anything else. Always filter on ts and aggregate in SQL: results are capped at 1000\nrows and a query is stopped after 20 s. One query at a time per client.\n\nWhat 10-second bars cannot show: Polymarket follows Binance within 50-400 ms\n(https://keydata.shop/research/polymarket-binance-lag), inside one bar. Lead-lag, queue and fill studies need the\n1-second aggregates ($1 per dataset-day) or raw ticks ($2), sold as files at https://keydata.shop.",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+   "description": "Free read-only SQL and analyses over 10-second bars of Polymarket up/down markets and the Binance, Bybit, OKX, Coinbase and Chainlink data next to them.",
+   "name": "keydata",
+   "title": "keydata.shop: Polymarket and exchange order flow",
+   "version": "0.1.0",
+   "websiteUrl": "https://keydata.shop"
+  }
+ }
+}

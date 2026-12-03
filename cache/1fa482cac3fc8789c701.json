@@ -1,0 +1,25 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "expiry_calibration",
+  "arguments": {
+   "interval_min": 5,
+   "seconds_before_end": 60,
+   "buckets": 10,
+   "start": "2026-12-02 00:00:00",
+   "end": "2026-12-03 00:00:00"
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"selection\":{\"coin\":\"all\",\"interval_min\":5,\"seconds_before_end\":60,\"start\":\"2026-12-02 00:00:00\",\"end\":\"2026-12-03 00:00:00\"},\"columns\":[\"up_mid_from\",\"up_mid_to\",\"markets\",\"mean_up_mid\",\"up_win_rate\"],\"rows\":[[0.0,0.1,828,0.0226,0.0145],[0.1,0.2,87,0.142,0.069],[0.2,0.3,65,0.2449,0.2],[0.3,0.4,48,0.3407,0.4792],[0.4,0.5,58,0.4477,0.5517],[0.5,0.6,46,0.5425,0.6087],[0.6,0.7,46,0.6416,0.6957],[0.7,0.8,63,0.7503,0.7619],[0.8,0.9,99,0.8474,0.7475],[0.9,1.0,676,0.9762,0.9882]],\"markets\":2016,\"up_share\":0.4643,\"brier_score\":0.05728,\"brier_of_always_up_share\":0.24872,\"read_with\":\"calibrated means up_win_rate ~ mean_up_mid in every bucket; a few hundred markets give wide error bars on the end buckets\",\"note\":\"Computed on 1 dataset-days of free 10-second bars. The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"selection\":{\"coin\":\"all\",\"interval_min\":5,\"seconds_before_end\":60,\"start\":\"2026-12-02 00:00:00\",\"end\":\"2026-12-03 00:00:00\"},\"columns\":[\"up_mid_from\",\"up_mid_to\",\"markets\",\"mean_up_mid\",\"up_win_rate\"],\"rows\":[[0.0,0.1,828,0.0226,0.0145],[0.1,0.2,87,0.142,0.069],[0.2,0.3,65,0.2449,0.2],[0.3,0.4,48,0.3407,0.4792],[0.4,0.5,58,0.4477,0.5517],[0.5,0.6,46,0.5425,0.6087],[0.6,0.7,46,0.6416,0.6957],[0.7,0.8,63,0.7503,0.7619],[0.8,0.9,99,0.8474,0.7475],[0.9,1.0,676,0.9762,0.9882]],\"markets\":2016,\"up_share\":0.4643,\"brier_score\":0.05728,\"brier_of_always_up_share\":0.24872,\"read_with\":\"calibrated means up_win_rate ~ mean_up_mid in every bucket; a few hundred markets give wide error bars on the end buckets\",\"note\":\"Computed on 1 dataset-days of free 10-second bars. The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "run_sql",
+  "arguments": {
+   "sql": "select coin, count(distinct condition_id) as markets, round(sum(quote_volume)) as volume_usdc,\n       sum(trades) as trades, round(100 * median(spread_twap) filter (where outcome = 'Up'), 2) as spread_cents\nfrom polymarket\nwhere ts >= '2026-12-02 00:00:00' and ts < '2026-12-03 00:00:00' and interval_min = 5\n  and ts >= market_start_ts and ts < market_end_ts\ngroup by coin order by volume_usdc desc",
+   "max_rows": 1000
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"columns\":[\"coin\",\"markets\",\"volume_usdc\",\"trades\",\"spread_cents\"],\"rows\":[[\"btc\",288,6218942.0,389915,1.1],[\"eth\",288,636681.0,63606,1.1],[\"sol\",288,244233.0,26538,1.7],[\"xrp\",288,125048.0,17906,2.1],[\"bnb\",288,97111.0,9457,3.0],[\"doge\",288,73650.0,9511,2.9],[\"hype\",288,20661.0,4138,4.7]],\"row_count\":7,\"truncated\":false,\"elapsed_ms\":313,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"columns\":[\"coin\",\"markets\",\"volume_usdc\",\"trades\",\"spread_cents\"],\"rows\":[[\"btc\",288,6218942.0,389915,1.1],[\"eth\",288,636681.0,63606,1.1],[\"sol\",288,244233.0,26538,1.7],[\"xrp\",288,125048.0,17906,2.1],[\"bnb\",288,97111.0,9457,3.0],[\"doge\",288,73650.0,9511,2.9],[\"hype\",288,20661.0,4138,4.7]],\"row_count\":7,\"truncated\":false,\"elapsed_ms\":313,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

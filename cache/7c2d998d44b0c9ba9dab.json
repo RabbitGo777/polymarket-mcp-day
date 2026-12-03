@@ -1,0 +1,33 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "sample_rows",
+  "arguments": {
+   "table": "polymarket_hype_5m",
+   "start": "2026-12-02 12:00:00",
+   "limit": 6,
+   "columns": [
+    "ts",
+    "market_start_ts",
+    "outcome",
+    "bid_price",
+    "ask_price",
+    "mid_close",
+    "quote_volume",
+    "trades"
+   ]
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"columns\":[\"ts\",\"market_start_ts\",\"outcome\",\"bid_price\",\"ask_price\",\"mid_close\",\"quote_volume\",\"trades\"],\"rows\":[[\"2026-12-02 12:00:00\",\"2026-12-02 11:55:00\",\"Up\",0.01,0.05,0.030000000000000002,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 11:55:00\",\"Down\",0.95,0.99,0.97,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 12:00:00\",\"Up\",0.21,0.23,0.22,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 12:00:00\",\"Down\",0.77,0.79,0.78,0.0,0],[\"2026-12-02 12:00:10\",\"2026-12-02 11:55:00\",\"Up\",0.01,0.05,0.030000000000000002,0.0,0],[\"2026-12-02 12:00:10\",\"2026-12-02 11:55:00\",\"Down\",0.95,0.99,0.97,0.0,0]],\"row_count\":6,\"truncated\":false,\"elapsed_ms\":8,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"columns\":[\"ts\",\"market_start_ts\",\"outcome\",\"bid_price\",\"ask_price\",\"mid_close\",\"quote_volume\",\"trades\"],\"rows\":[[\"2026-12-02 12:00:00\",\"2026-12-02 11:55:00\",\"Up\",0.01,0.05,0.030000000000000002,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 11:55:00\",\"Down\",0.95,0.99,0.97,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 12:00:00\",\"Up\",0.21,0.23,0.22,0.0,0],[\"2026-12-02 12:00:00\",\"2026-12-02 12:00:00\",\"Down\",0.77,0.79,0.78,0.0,0],[\"2026-12-02 12:00:10\",\"2026-12-02 11:55:00\",\"Up\",0.01,0.05,0.030000000000000002,0.0,0],[\"2026-12-02 12:00:10\",\"2026-12-02 11:55:00\",\"Down\",0.95,0.99,0.97,0.0,0]],\"row_count\":6,\"truncated\":false,\"elapsed_ms\":8,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

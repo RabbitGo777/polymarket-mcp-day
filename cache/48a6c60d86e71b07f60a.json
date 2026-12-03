@@ -1,0 +1,22 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "run_sql",
+  "arguments": {
+   "sql": "with m as (\n  select condition_id, any_value(coin) as coin, any_value(interval_min) as interval_min,\n         any_value(market_start_ts) as s, any_value(market_end_ts) as e, any_value(winning_outcome) as won\n  from polymarket where ts >= '2026-12-02 00:00:00' and ts < '2026-12-03 00:00:00' and outcome = 'Up' group by condition_id),\no as (select lower(split_part(symbol, '/', 1)) as coin, ts, twap_60s, price from chainlink\n      where ts >= timestamp '2026-12-02 00:00:00' - interval 1 minute and ts < timestamp '2026-12-03 00:00:00' + interval 1 minute)\nselect m.interval_min, count(*) as markets,\n       avg(((b.twap_60s >= a.twap_60s) = (won = 'Up'))::int) as twap_60s_agrees,\n       avg(((b.price >= a.price) = (won = 'Up'))::int) as price_agrees\nfrom m join o a on a.coin = m.coin and a.ts = m.s - interval 10 second\n       join o b on b.coin = m.coin and b.ts = m.e - interval 10 second\nwhere m.s >= timestamp '2026-12-02 00:00:00' and m.won is not null\ngroup by all order by 1",
+   "max_rows": 1000
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"columns\":[\"interval_min\",\"markets\",\"twap_60s_agrees\",\"price_agrees\"],\"rows\":[[5,2015,0.9925558312655087,0.8823821339950372],[15,671,0.9880774962742176,0.940387481371088]],\"row_count\":2,\"truncated\":false,\"elapsed_ms\":356,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"columns\":[\"interval_min\",\"markets\",\"twap_60s_agrees\",\"price_agrees\"],\"rows\":[[5,2015,0.9925558312655087,0.8823821339950372],[15,671,0.9880774962742176,0.940387481371088]],\"row_count\":2,\"truncated\":false,\"elapsed_ms\":356,\"note\":\"Free 10-second bars, 30 days (2026-11-03 .. 2026-12-02). The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}

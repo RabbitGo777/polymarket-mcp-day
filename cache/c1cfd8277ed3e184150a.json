@@ -1,0 +1,23 @@
+{
+ "method": "tools/call",
+ "params": {
+  "name": "compare_venues",
+  "arguments": {
+   "coin": "sol",
+   "start": "2026-12-02 00:00:00",
+   "end": "2026-12-03 00:00:00"
+  }
+ },
+ "result": {
+  "content": [
+   {
+    "text": "{\"coin\":\"sol\",\"start\":\"2026-12-02 00:00:00\",\"end\":\"2026-12-03 00:00:00\",\"columns\":[\"exchange\",\"instrument_class\",\"mean_spread_bps\",\"median_spread_bps\",\"quote_volume\",\"trades\",\"mean_depth_5bps\",\"mean_book_span_bps\",\"pct_silent_bars\",\"pct_book_valid\",\"bars\"],\"rows\":[[\"binance\",\"perp\",1.384,1.382,1125641882.0,1348412,1599573.0,2208.65,0.0,97.26,8640],[\"okx\",\"perp\",1.384,1.382,492204725.0,165412,1210306.0,552.77,1.956,99.99,8640],[\"bybit\",\"perp\",1.384,1.382,356691731.0,335613,1314409.0,68.49,0.0,99.99,8640],[\"binance\",\"spot\",1.383,1.382,143285741.0,430624,720695.0,5123.52,0.0,99.97,8640],[\"coinbase\",\"spot\",1.769,1.668,65885278.0,126752,201133.0,9998.62,0.324,99.99,8640],[\"okx\",\"spot\",1.385,1.382,40590325.0,54334,146350.0,552.45,1.644,99.99,8640],[\"bybit\",\"spot\",1.384,1.382,37170717.0,116781,184304.0,68.72,0.0,99.99,8640]],\"row_count\":7,\"truncated\":false,\"elapsed_ms\":522,\"read_with\":\"depth beyond mean_book_span_bps is censored by the venue's own book reach\",\"note\":\"Computed on 1 dataset-days of free 10-second bars. The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}",
+    "type": "text"
+   }
+  ],
+  "isError": false,
+  "structuredContent": {
+   "result": "{\"coin\":\"sol\",\"start\":\"2026-12-02 00:00:00\",\"end\":\"2026-12-03 00:00:00\",\"columns\":[\"exchange\",\"instrument_class\",\"mean_spread_bps\",\"median_spread_bps\",\"quote_volume\",\"trades\",\"mean_depth_5bps\",\"mean_book_span_bps\",\"pct_silent_bars\",\"pct_book_valid\",\"bars\"],\"rows\":[[\"binance\",\"perp\",1.384,1.382,1125641882.0,1348412,1599573.0,2208.65,0.0,97.26,8640],[\"okx\",\"perp\",1.384,1.382,492204725.0,165412,1210306.0,552.77,1.956,99.99,8640],[\"bybit\",\"perp\",1.384,1.382,356691731.0,335613,1314409.0,68.49,0.0,99.99,8640],[\"binance\",\"spot\",1.383,1.382,143285741.0,430624,720695.0,5123.52,0.0,99.97,8640],[\"coinbase\",\"spot\",1.769,1.668,65885278.0,126752,201133.0,9998.62,0.324,99.99,8640],[\"okx\",\"spot\",1.385,1.382,40590325.0,54334,146350.0,552.45,1.644,99.99,8640],[\"bybit\",\"spot\",1.384,1.382,37170717.0,116781,184304.0,68.72,0.0,99.99,8640]],\"row_count\":7,\"truncated\":false,\"elapsed_ms\":522,\"read_with\":\"depth beyond mean_book_span_bps is censored by the venue's own book reach\",\"note\":\"Computed on 1 dataset-days of free 10-second bars. The full archive (1-second aggregates, $1 per dataset-day, and raw ticks, $2, where the sub-second Binance-to-Polymarket lag is visible) is at https://keydata.shop.\"}"
+  }
+ }
+}
